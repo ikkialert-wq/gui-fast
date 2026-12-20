@@ -1,0 +1,2 @@
+comtypes==1.5.0
+Pillow==13.0.0

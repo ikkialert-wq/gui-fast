@@ -1,0 +1,6 @@
+{
+  "request_id": "demo",
+  "mode": "uia",
+  "app": {"window": {"class_name": "GuiFastSmoke"}},
+  "steps": [{"action": "sleep", "ms": 10}]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+requests/
+gui_fast_*.json
+gui_fast*.log
+gui_fast*.lock
+gui_fast_done.txt
+*.webp
+result.json
+progress.json
+attempts.json*
+*.tmp
