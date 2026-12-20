@@ -1,0 +1,20 @@
+{
+  "request_id": "calculator-demo",
+  "mode": "uia",
+  "app": {
+    "launch": "calc.exe",
+    "window": {"class_name": "ApplicationFrameWindow", "name": "Calculator"},
+    "process": "CalculatorApp",
+    "ready": {"automation_id": "num7Button"}
+  },
+  "steps": [
+    {"action": "launch"},
+    {"action": "invoke", "target": {"automation_id": "clearButton"}},
+    {"action": "invoke", "target": {"automation_id": "num7Button"}},
+    {"action": "invoke", "target": {"automation_id": "multiplyButton"}},
+    {"action": "invoke", "target": {"automation_id": "num8Button"}},
+    {"action": "invoke", "target": {"automation_id": "equalButton"}},
+    {"action": "verify_text", "target": {"automation_id": "CalculatorResults"}, "source": "name", "contains": "56"},
+    {"action": "get_text", "target": {"automation_id": "CalculatorResults"}, "source": "name", "as_result": true}
+  ]
+}

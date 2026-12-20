@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a Windows Calculator UIA example that verifies and reads the result of 7 × 8.
 - Added a local installer and optional interactive Windows task.
 - F1 serializes access to each attempt ledger with a process lock.
 - F2 reclaims the direct child when launch or readiness checks fail.

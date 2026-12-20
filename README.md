@@ -23,6 +23,16 @@ Get-Content -Raw -Encoding UTF8 result.json | ConvertFrom-Json | Select-Object o
 
 Expect `True demo 1`. Exit codes are 0 for success, 1 for failure and 2 for usage errors. The direct CLI executes on every call.
 
+### Calculator example
+
+[examples/calculator.json](examples/calculator.json) clears Windows Calculator, computes 7 × 8, checks that the display contains `56`, and reads the result.
+
+Before running it, set `app.window.name` to match your Windows display language (`Calculator` in English or `電卓` in Japanese). If you omit the name and multiple windows match `ApplicationFrameWindow`, gui_fast stops safely because the target is ambiguous.
+
+```powershell
+.\.venv\Scripts\python.exe gui_fast.py examples\calculator.json result.json
+```
+
 ### Optional on-demand task
 
 To install and register in one command, run `.\install.ps1 -RegisterTask` in Windows PowerShell 5.1. Task registration requires permission to create tasks. The task runs at limited privilege as the signed-in user, with no automatic trigger. Keep the folder in place. Use `-TaskName` to choose an unused name if needed.
