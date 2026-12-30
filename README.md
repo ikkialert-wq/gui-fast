@@ -4,13 +4,37 @@ Run a sequence of Windows desktop operations from one JSON file. An automation s
 
 ## Quick start
 
-Use Windows 11 x64, an unlocked interactive session, Windows PowerShell 5.1 and 64-bit CPython 3.14 with pip and venv. Make sure `python --version` reports 3.14. Use a private writable local folder. Review the scripts and follow your organization's script execution policy. From that folder, run
+Use Windows 11 x64, an unlocked interactive session, Windows PowerShell 5.1 and 64-bit CPython 3.10, 3.12, or 3.14 with pip and venv. Tested with CPython 3.10.10, 3.12.10, and 3.14.10 on Windows. Run `python --version` to confirm it reports CPython 3.10, 3.12, or 3.14. Use a private writable local folder. Review the scripts and follow your organization's script execution policy. From that folder, run
 
 ```powershell
 .\install.ps1
 ```
 
 This creates a local virtual environment and downloads the pinned packages from your configured Python package index. Windows provides UI Automation and Win32. The COM bridge requires comtypes 1.5.0. Pillow 13.0.0 enables WebP failure screenshots. For a minimal environment, create the venv and install only comtypes. Screenshot failures are then recorded in the result.
+
+### If script execution is blocked
+
+If PowerShell blocks `.\install.ps1`, check the active execution policies first:
+
+```powershell
+Get-ExecutionPolicy -List
+```
+
+If a machine or group policy set by your organization (`MachinePolicy` or `UserPolicy`) blocks script execution, contact your administrator. Do not try to circumvent that policy.
+
+To allow local scripts for your user account, run this in Windows PowerShell:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+If you downloaded `install.ps1`, inspect it before unblocking it:
+
+```powershell
+Unblock-File .\install.ps1
+```
+
+Then run `.\install.ps1`.
 
 ### First run
 
@@ -52,7 +76,7 @@ Use UTF-8 JSON. Give each new operation a unique case-insensitive request ID of 
 {"action":"verify_text","target":{"automation_id":"Status"},"equals":"Ready"}
 ```
 
-Use `uia` for control patterns. In `coord` mode physical clicks require verification. Consult `SCHEMA` and `validate` in gui_fast.py for action fields and mode rules.
+Use `uia` for control patterns. In `coord` mode physical clicks require verification. See [docs/actions.md](docs/actions.md) for the full list of actions, parameters, and mode rules (defined by `SCHEMA` and `validate` in [gui_fast.py](gui_fast.py)).
 
 ## Safety and limits
 
